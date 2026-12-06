@@ -17,11 +17,17 @@ import * as path from 'path';
           dirname: path.join(__dirname, './../logs/debug/'), //path to where save loggin result
           filename: 'debug.log', //name of file where will be saved logging result
           level: 'debug',
+          maxsize: 10 * 1024 * 1024, // rotate after 10 MB
+          maxFiles: 3, // keep at most 3 files
+          tailable: true, // current file keeps its name, older ones get 1, 2
         }),
         new winston.transports.File({
           dirname: path.join(__dirname, './../logs/info/'),
           filename: 'info.log',
           level: 'info',
+          maxsize: 10 * 1024 * 1024, // rotate after 10 MB
+          maxFiles: 3, // keep at most 3 files
+          tailable: true, // current file keeps its name, older ones get 1, 2
         }),
       ],
     }),
